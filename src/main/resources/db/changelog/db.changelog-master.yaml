@@ -1,0 +1,28 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-department-table.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-create-users-table.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/003-create-user-roles-table.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/004-create-patient-table.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/005-create-doctor-table.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/006-create-schedule-slot-table.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/007-create-appointment-table.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/008-create-medical-record-table.yaml
+      relativeToChangelogFile: true
+
+
+

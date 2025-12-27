@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-department-table
+      author: bektas
+      changes:
+        - createTable:
+            tableName: department
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(100)
+                  constraints:
+                    unique: true
+                    nullable: false
+        - addAutoIncrement:
+            tableName: department
+            columnName: id
+            columnDataType: bigint
+            generationType: ALWAYS
+            startWith: 1
+            incrementBy: 1

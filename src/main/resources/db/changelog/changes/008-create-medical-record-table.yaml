@@ -1,0 +1,56 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-create-medical-record-table
+      author: bektas
+      changes:
+        - createTable:
+            tableName: medical_record
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: patient_id
+                  type: bigint
+              - column:
+                  name: doctor_id
+                  type: bigint
+              - column:
+                  name: appointment_id
+                  type: bigint
+                  constraints:
+                    unique: true
+              - column:
+                  name: visit_date
+                  type: date
+              - column:
+                  name: diagnosis
+                  type: text
+              - column:
+                  name: treatment
+                  type: text
+              - column:
+                  name: notes
+                  type: text
+        - addForeignKeyConstraint:
+            baseTableName: medical_record
+            baseColumnNames: patient_id
+            referencedTableName: patient
+            referencedColumnNames: id
+            constraintName: fk_record_patient
+        - addForeignKeyConstraint:
+            baseTableName: medical_record
+            baseColumnNames: doctor_id
+            referencedTableName: doctor
+            referencedColumnNames: id
+            constraintName: fk_record_doctor
+        - addForeignKeyConstraint:
+            baseTableName: medical_record
+            baseColumnNames: appointment_id
+            referencedTableName: appointment
+            referencedColumnNames: id
+            constraintName: fk_record_appointment
